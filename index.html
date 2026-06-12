@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Simple</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- --- ESTRUCTURA HTML --- -->
+    <div id="chat-container">
+        <div id="chat-messages">
+            <div class="message bot-message">¡Hola! Soy tu asistente. ¿En qué puedo ayudarte?</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="user-input" placeholder="Escribe un mensaje aquí..." autocomplete="off">
+            <button id="send-btn">Enviar</button>
+        </div>
+    </div>
+
+    <!-- --- LÓGICA JAVASCRIPT --- -->
+    <script>
+        // 1. Diccionario de respuestas predefinidas
+        const responses = {
+            "hola": "¡Hola! ¿Cómo estás?",
+            "adios": "¡Adiós! Que tengas un buen día.",
+            "adiós": "¡Adiós! Que tengas un buen día.",
+            "como estas": "¡Estoy genial! Gracias por preguntar.",
+            "cómo estás": "¡Estoy genial! Gracias por preguntar.",
+            "tu nombre": "Soy un chatbot básico programado en JavaScript.",
+            "ayuda": "Puedes saludarme, preguntarme cómo estoy o despedirte."
+        };
+
+        // 2. Elementos del DOM
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        // 3. Función principal para enviar mensajes
+        function sendMessage() {
+            const text = userInput.value.trim();
+            if (text === "") return; // Evita enviar mensajes vacíos
+
+            // Añadir mensaje del usuario a la pantalla
+            appendMessage(text, 'user-message');
+            userInput.value = ""; // Limpiar el campo de texto
+
+            // Simular respuesta del bot después de un breve retraso
+            setTimeout(() => {
+                const botResponse = getBotResponse(text);
+                appendMessage(botResponse, 'bot-message');
+            }, 500);
+        }
+
+        // 4. Función para crear y agregar elementos de mensaje al chat
+        function appendMessage(text, className) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', className);
+            messageElement.textContent = text;
+            chatMessages.appendChild(messageElement);
+            
+            // Auto-scrolling hacia abajo para ver el último mensaje
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // 5. Función para buscar la respuesta en el objeto
+        function getBotResponse(userMessage) {
+            // Convertimos a minúsculas para que la búsqueda sea flexible
+            const cleanMessage = userMessage.toLowerCase().trim();
+            
+            // Buscamos si el mensaje coincide con alguna clave del objeto
+            if (responses[cleanMessage]) {
+                return responses[cleanMessage];
+            }
+            
+            // Respuesta por defecto si no entiende el mensaje
+            return "Lo siento, no entiendo esa pregunta. Prueba con 'hola', 'ayuda' o 'adiós'.";
+        }
+
+        // 6. Eventos para activar la función de envío
+        sendBtn.addEventListener('click', sendMessage);
+
+        userInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
